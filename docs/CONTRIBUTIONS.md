@@ -35,6 +35,8 @@ Fill in the blanks yourself. A reviewer (or a Claude Corps application) will tru
 
 - 2026-12-01: Kell asked for a system where Claude and other agents can update the app themselves. Claude wrote the checks and publish workflows, the live-site confirmation and `docs/SHIPPING.md`. Kell decides what agents may merge without him, and owns the repository settings.
 
+- 2026-12-06: Kell asked for a student-ready release students install from a printed QR flyer. Claude (Opus) audited and fixed the publish check, QR codes, install flow, accessibility and wording, wrote the install test and the flyer, on a local branch for Kell to review before publishing.
+
 ## AI use statement (draft)
 "Built with AI coding assistants (Claude, Codex). I set the requirements, made the product decisions and checked the outputs;
 the commit history shows which assistant wrote each part. The product runs one AI model, an open-source vehicle detector, and a person confirms every count it suggests."

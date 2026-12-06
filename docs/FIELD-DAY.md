@@ -1,7 +1,7 @@
 # Field day plan: Thursday, Nov 19
 
-Everything on your phone: the app at https://boots59.github.io/park.ai/ and the field kit (poll and circling tally)
-at https://boots59.github.io/park.ai/field.html. Open both once on Wi-Fi before you go.
+Everything on your phone: the app at https://kell-enow.github.io/park.ai/ and the field kit (poll and circling tally)
+at https://kell-enow.github.io/park.ai/field.html. Open both once on Wi-Fi before you go.
 
 **Rules:** counts only. No photos of people. Photos of cars stay on your phone (they show plates). Stay out of
 traffic lanes. The poll is anonymous: no names, no contact details.

@@ -2,7 +2,7 @@
 
 The story is the one from slide 1: **it is 11:50 on a Thursday and you have class at 12:15.** Show three things only: the camera count, the three-tap park flow, and the "You parked here" pin.
 
-Before you start, on the phone you will demo with: open https://boots59.github.io/park.ai/, go to **Count** and enter the password **monitor** once, then return to **Now**. The yellow bar says "A replay, not live": say once that it replays your real Thursday count.
+Before you start, on the phone you will demo with: open https://kell-enow.github.io/park.ai/, go to **Count** and enter the password **monitor** once, then return to **Now**. The yellow bar says "A replay, not live": say once that it replays your real Thursday count.
 
 | Time | Do | Say |
 |---|---|---|

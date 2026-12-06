@@ -1,0 +1,7 @@
+QR decode check, 2026-12-06T13:11:08.387Z (jsQR)
+- qr-app.png: https://kell-enow.github.io/park.ai/
+- qr-try.png: https://kell-enow.github.io/park.ai/?try
+- qr-survey.png: https://kell-enow.github.io/park.ai/field.html?survey
+- flyer/park-ai-flyer.png (1275x1650, 8.5x11 in at 150 dpi): https://kell-enow.github.io/park.ai/
+- flyer/park-ai-flyer.pdf (1 page, US Letter, rendered by pdf.js at 150 dpi): https://kell-enow.github.io/park.ai/
+All match exactly.
