@@ -19,4 +19,4 @@ Every number shows how old it is. An old count is kept and labelled, never shown
 
 **What is real.** 662 stalls counted on foot; two full counts of the deck; 54 drivers polled (30 in person, 24 by QR code); 9 students tried the app (7 found it easy, 7 would check it before driving in); a meeting with KSU parking operations. One deck, one day, one counter. Not a KSU system; nothing is agreed with KSU.
 
-**Try it:** https://boots59.github.io/park.ai/ · **Code:** https://github.com/boots59/park.ai
+**Try it:** https://kell-enow.github.io/park.ai/ · **Code:** https://github.com/kell-enow/park.ai

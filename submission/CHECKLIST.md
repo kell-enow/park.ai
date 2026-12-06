@@ -9,8 +9,8 @@ Required: a PowerPoint pitch deck, plus a demo video or a note that the demo wil
 | `submission/Park-AI-pitch.pptx` (9 slides) and `Park-AI-pitch.pdf` | Final. Screenshots retaken on the app as of 11:20 AM Nov 20. No placeholders |
 | `submission/DESCRIPTION.md` | Ready to paste into the form |
 | Demo video | `Park-AI-demo-4MIN.mp4` (3:56, the one to submit): Kell's voice-over, his own West Deck photo in the camera shot, recorded on the app as of 11:20 AM Nov 20 |
-| Live demo | https://boots59.github.io/park.ai/ |
-| Code | https://github.com/boots59/park.ai |
+| Live demo | https://kell-enow.github.io/park.ai/ |
+| Code | https://github.com/kell-enow/park.ai |
 
 ## Done
 - [x] `docs/RESULTS.md` and `docs/SURVEY-ANALYSIS.md` hold Thursday's numbers and both polls

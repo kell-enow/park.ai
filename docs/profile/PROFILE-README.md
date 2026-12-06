@@ -3,12 +3,12 @@
 I'm a student at Kennesaw State University. I build things by going out and measuring the problem first: counting, asking people, then writing the software.
 
 <p align="center">
-  <a href="https://boots59.github.io/park.ai/"><img src="https://raw.githubusercontent.com/boots59/park.ai/main/docs/img/park-ai-screens.png" alt="Three phone screens of Park.AI: the verdict with where to try first, the 3D parking deck coloured by open spaces, and the level list" width="800"></a>
+  <a href="https://kell-enow.github.io/park.ai/"><img src="https://raw.githubusercontent.com/kell-enow/park.ai/main/docs/img/park-ai-screens.png" alt="Three phone screens of Park.AI: the verdict with where to try first, the 3D parking deck coloured by open spaces, and the level list" width="800"></a>
 </p>
 
 <p align="center">
   <sub>Park.AI replaying a real count of West Deck, Thursday Nov 19, 2026, 11:58 AM.</sub><br />
-  <a href="https://boots59.github.io/park.ai/"><strong>Open the live demo →</strong></a>
+  <a href="https://kell-enow.github.io/park.ai/"><strong>Open the live demo →</strong></a>
 </p>
 
 ---
@@ -23,9 +23,9 @@ A parking monitor points a phone at a row of cars. A vehicle-detection model **o
 | ---: | ---: | ---: | ---: | ---: |
 | **662** | **54** | **49 of 54** | **9** | **82** |
 
-<sub>One deck, one day, one counter. A student prototype, not a KSU system. Every number is in <a href="https://github.com/boots59/park.ai/blob/main/docs/RESULTS.md">docs/RESULTS.md</a> with its raw data.</sub>
+<sub>One deck, one day, one counter. A student prototype, not a KSU system. Every number is in <a href="https://github.com/kell-enow/park.ai/blob/main/docs/RESULTS.md">docs/RESULTS.md</a> with its raw data.</sub>
 
-[**Try it →**](https://boots59.github.io/park.ai/) · [**Code →**](https://github.com/boots59/park.ai) · [**The survey analysis →**](https://github.com/boots59/park.ai/blob/main/docs/SURVEY-ANALYSIS.md) · [**What is and is not proven →**](https://github.com/boots59/park.ai/blob/main/docs/EVIDENCE.md)
+[**Try it →**](https://kell-enow.github.io/park.ai/) · [**Code →**](https://github.com/kell-enow/park.ai) · [**The survey analysis →**](https://github.com/kell-enow/park.ai/blob/main/docs/SURVEY-ANALYSIS.md) · [**What is and is not proven →**](https://github.com/kell-enow/park.ai/blob/main/docs/EVIDENCE.md)
 
 <details>
 <summary><strong>How it works</strong></summary>
@@ -47,7 +47,7 @@ A parking monitor points a phone at a row of cars. A vehicle-detection model **o
 
 <br />
 
-I framed the problem, made the product decisions, counted all 662 stalls, walked the deck twice, polled 54 drivers, ran the app tests with students and met KSU parking operations. AI coding assistants wrote the code under my direction; the 3D model was built by a friend. The full record is in [CONTRIBUTIONS.md](https://github.com/boots59/park.ai/blob/main/docs/CONTRIBUTIONS.md).
+I framed the problem, made the product decisions, counted all 662 stalls, walked the deck twice, polled 54 drivers, ran the app tests with students and met KSU parking operations. AI coding assistants wrote the code under my direction; the 3D model was built by a friend. The full record is in [CONTRIBUTIONS.md](https://github.com/kell-enow/park.ai/blob/main/docs/CONTRIBUTIONS.md).
 
 </details>
 
