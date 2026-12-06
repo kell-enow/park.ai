@@ -112,7 +112,7 @@ function renderGuide() {
 }
 function markTab(id) {
   screenNow = id; renderGuide(); if (id === 'staff') mountStaffViewer();
-  for (const name of SCREENS) { const tab = $(name + 'Tab'); tab.classList.toggle('active', name === id); tab.setAttribute('aria-selected', String(name === id)); }
+  for (const name of SCREENS) { const tab = $(name + 'Tab'); tab.classList.toggle('active', name === id); tab.setAttribute(name === 'about' ? 'aria-pressed' : 'aria-selected', String(name === id)); } // the About button sits outside the tab list
 }
 function setView(id) {
   if (!SCREENS.includes(id)) id = 'student';
@@ -367,7 +367,7 @@ function renderVerdict(now) {
     (lead ? ` · <b>predicted for ${lead} minutes from now</b>` : '') +
     (Number.isFinite(newest) ? ` · newest count ${since(now - newest, now)}` : '') + '</span>' + arrive;
   // Order on screen: how much parking there is (the one thing everyone wants), the verdict, then the question and its answers.
-  const hero = d.state === 'unknown' ? '' : `<span class="hero ${d.verdict}"><b>${count}</b>${d.verdict === 'full' ? 'open spaces. Try the Shuttle Lot.' : lead ? 'open spaces, predicted in ' + lead + ' min' : 'open spaces right now'}</span>`;
+  const hero = d.state === 'unknown' ? '' : `<span class="hero ${d.verdict}"><b>${count}</b>${d.verdict === 'full' ? 'open spaces. Try the Shuttle Lot.' : lead ? 'open spaces, predicted in ' + lead + ' min' : !Sync.on && demo === 'nov19' ? 'open spaces in the Nov 19 replay' : !Sync.on && demo === 'sample' ? 'open spaces in made-up sample data' : 'open spaces right now'}</span>`; // a replay must never read as live
   $('verdict').innerHTML = hero + $('verdict').innerHTML.replace(arrive, bestBet(t) + arrive);
 }
 // The bay with the most room at the last count, used only when nothing current is known.
@@ -1001,3 +1001,33 @@ mountViewer();
 // Installable app: only when served from a web address (not from a file).
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && /^https?:$/.test(location.protocol))
   navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// ---- Add to home screen ----
+// Android/desktop Chrome: the browser fires beforeinstallprompt; we keep it and show our own button.
+// iPhone/iPad Safari has no such event: we show the Share > Add to Home Screen steps once, then never again
+// (install.html has the full steps). Nothing shows when the app is already running from the home screen.
+const INSTALL_TIP_KEY = 'park-ai-install-tip-v1';
+let installPrompt = null;
+const standalone = () => typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches || (typeof navigator !== 'undefined' && navigator.standalone === true);
+const isIos = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+function hideInstall() { $('installBar').classList.add('hidden'); try { localStorage.setItem(INSTALL_TIP_KEY, '1'); } catch (e) {} }
+async function installApp() {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  const { outcome } = await installPrompt.userChoice; installPrompt = null;
+  if (outcome === 'accepted') hideInstall(); else $('installBtn').classList.add('hidden');
+}
+if (typeof window !== 'undefined' && typeof navigator !== 'undefined' && !standalone()) {
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); installPrompt = e;
+    $('installText').textContent = 'Open Park.AI from your home screen, like an app.';
+    $('installBtn').classList.remove('hidden'); $('installBar').classList.remove('hidden');
+  });
+  window.addEventListener('appinstalled', () => { installPrompt = null; hideInstall(); });
+  let seen = false; try { seen = !!localStorage.getItem(INSTALL_TIP_KEY); } catch (e) {}
+  if (isIos() && !seen) {
+    $('installText').innerHTML = 'Add to your home screen: tap <b>Share</b> <svg class="share" viewBox="0 0 24 24" role="img" aria-label="(the square with an up arrow)"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> then <b>Add to Home Screen</b>.';
+    $('installBar').classList.remove('hidden');
+    try { localStorage.setItem(INSTALL_TIP_KEY, '1'); } catch (e) {} // shown once: the next visit stays clean
+  }
+}

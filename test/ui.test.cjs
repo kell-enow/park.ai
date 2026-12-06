@@ -27,7 +27,7 @@ test('seed shows a counted level, an estimated level, a level with no student st
   assert.match(els.cards.innerHTML, /bay-count">0–8<\/b><span class="status estimate">Estimate · counted 7, 8 min ago/); // it was filling: 12 then 7, so the middle is 3
   assert.match(els.cards.innerHTML, /Level 1<\/h3>.*no student stalls.*174 faculty\/staff · 3 accessible · 4 reserved/); // counted on foot
   assert.match(els.verdict.innerHTML, /Room likely.*<b>34–56<\/b> open · estimate/);
-  assert.match(els.verdict.innerHTML, /^<span class="hero room"><b>34–56<\/b>open spaces right now<\/span>/);   // how much parking there is comes first
+  assert.match(els.verdict.innerHTML, /^<span class="hero room"><b>34–56<\/b>open spaces in made-up sample data<\/span>/);   // a demo never reads as live; how much parking there is comes first
 });
 test('recommends where to try first, and says so plainly when nothing is known to be open', () => {
   const b = boot();
@@ -52,7 +52,8 @@ test('staff are told which bay to count next', () => {
 });
 test('a first visit opens on the replay of the real Nov 19 count, labelled as a replay', () => {
   const b = boot({}, { replay: true });
-  assert.match(b.els.verdict.innerHTML, /Room likely.*<b>56–83<\/b> open · estimate/);   // 70 were counted; five bays are 5-9 minutes old in the replay
+  assert.match(b.els.verdict.innerHTML, /Room likely.*<b>56–83<\/b> open · estimate/);
+  assert.match(b.els.verdict.innerHTML, /open spaces in the Nov 19 replay/);   // 70 were counted; five bays are 5-9 minutes old in the replay
   assert.match(b.els.verdict.innerHTML, /Where do you want to park\?.*Level 2 · West bay · <b>22<\/b> open/);
   assert.match(b.els.notice.innerHTML, /A replay, not live.*Thursday, Nov 19, 2026/);
   assert.match(b.els.clock.textContent, /Replay of Thu Nov 19/);

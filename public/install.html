@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Add Park.AI to your home screen</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#231f20"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Park.AI"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="description" content="How to add Park.AI, a student parking prototype, to an iPhone or Android home screen.">
+<style>
+:root{--black:#231f20;--gold:#ffc629;--ink:#1a1a1a;--muted:#555;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f4f4f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2}
+header{background:var(--black);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}header b{color:var(--gold)}
+main{max-width:560px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0 4px}h2{font-size:20px;margin:0 0 8px}
+p,li{line-height:1.5}.small{font-size:14px;color:var(--muted)}
+.card{background:#fff;border:1px solid #d6d6d4;border-radius:6px;padding:16px;margin:16px 0}
+ol{padding-left:22px;margin:8px 0}li{margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:6px;background:var(--black);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--black)}.hidden{display:none}
+.icon{display:inline-block;width:20px;height:20px;vertical-align:-4px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+</style></head><body>
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc629"/><path fill="#231f20" d="M10 25V7h7.2a5.9 5.9 0 0 1 0 11.8H14.2V25zm4.2-10h2.9a2.1 2.1 0 0 0 0-4.2h-2.9z"/></svg><span>Park<b>.AI</b></span></header>
+<main>
+<h1>Add Park.AI to your home screen</h1>
+<p>No app store, no account, free. It takes about 15 seconds, and then Park.AI opens from an icon like any other app.</p>
+<p id="already" class="card hidden" role="status"><b>You're all set.</b> Park.AI is already open from your home screen.</p>
+<p id="androidBtn" class="hidden"><button class="btn gold" id="installBtn" type="button">Add to home screen</button></p>
+
+<section class="card" aria-labelledby="ios"><h2 id="ios">iPhone or iPad (Safari)</h2>
+<ol><li>Open <b>kell-enow.github.io/park.ai</b> in <b>Safari</b>.</li>
+<li>Tap <b>Share</b> <svg class="icon" viewBox="0 0 24 24" role="img" aria-label="(the square with an up arrow)"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> at the bottom of the screen (on iPad, at the top).</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
+<p class="small">Don't see it? In Chrome on iPhone, tap Share <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> in the address bar, then Add to Home Screen.</p></section>
+
+<section class="card" aria-labelledby="android"><h2 id="android">Android (Chrome)</h2>
+<ol><li>Open <b>kell-enow.github.io/park.ai</b> in <b>Chrome</b>.</li>
+<li>Tap <b>Add to home screen</b> in the bar at the top of the app, or the menu <b>⋮</b> then <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+<li>Tap <b>Install</b>.</li></ol>
+<p class="small">Samsung Internet: menu <b>≡</b>, then <b>Add page to</b>, then <b>Home screen</b>.</p></section>
+
+<section class="card" aria-labelledby="good"><h2 id="good">Good to know</h2>
+<ul><li>After the first visit, the app screens could open even with weak signal in the deck. Counts only update with a connection.</li>
+<li>Park.AI is a student prototype, not a KSU app, and not run or endorsed by KSU. The numbers are counts and estimates that could be out of date; each one shows its age.</li>
+<li>No sign-up. No names, plates, faces or location are collected.</li>
+<li>To remove it: press and hold the icon, then Remove (iPhone) or Uninstall (Android).</li></ul></section>
+<p><a class="btn" href="./">Open Park.AI</a></p>
+</main>
+<script>
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (standalone) document.getElementById('already').classList.remove('hidden');
+let prompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; document.getElementById('androidBtn').classList.remove('hidden'); });
+document.getElementById('installBtn').onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null; document.getElementById('androidBtn').classList.add('hidden'); };
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body></html>
