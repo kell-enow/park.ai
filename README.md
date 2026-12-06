@@ -33,7 +33,7 @@ Built for the KSU AI Club Hackathon 2026 by Kell Enow.(Placed 2nd)
 npm install
 npm run fetch-model   # one-time: downloads the 36 MB detection model and checks its checksum
 npm run build
-npm run serve         # then open http://127.0.0.1:8080/
+npm run serve         # then open http://127.0.0.1:8080/park.ai/
 ```
 
 `dist/index.html` also opens straight from disk with no network; only the AI count needs the page to be served.
@@ -43,6 +43,8 @@ npm run serve         # then open http://127.0.0.1:8080/
 ```bash
 npm test               # build + 73 tests: survey logic, detection maths, page behaviour
 npm run check:browser  # headless Chromium at phone and desktop widths; runs the real model if test/fixtures/street.jpg exists
+npm run check:install  # home-screen install at 5 phone sizes under /park.ai/: manifest, icons, offline, axe
+npm run make:flyer     # printable flyer + QR codes in flyer/, each QR decoded and checked
 ```
 
 ## Change it
