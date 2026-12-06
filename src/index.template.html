@@ -4,7 +4,7 @@
 /*STYLES*/
 </style></head><body>
 <header><div class="brand"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffc629"/><path fill="#231f20" d="M10 25V7h7.2a5.9 5.9 0 0 1 0 11.8H14.2V25zm4.2-10h2.9a2.1 2.1 0 0 0 0-4.2h-2.9z"/></svg><span class="name">Park<span>.AI</span></span><span class="by"><b>Student project</b>not a KSU app</span></div><button id="askBtn" class="askbtn" onclick="openAsk()" aria-label="Ask Park.AI">Ask</button><button id="aboutTab" class="info" onclick="setView('about')" aria-label="About, limits and settings" aria-pressed="false">i</button></header>
-<div class="notice" id="notice"></div>
+<div class="notice" id="notice" role="region" aria-label="About this data"></div>
 <div id="installBar" class="installbar hidden" role="region" aria-label="Add Park.AI to your home screen"><p id="installText"></p><button id="installBtn" class="primary hidden" onclick="installApp()">Add to home screen</button><a href="install.html" class="installhelp">How</a><button class="installclose" onclick="hideInstall()" aria-label="Close install tip">×</button></div>
 <main id="screens">
 
@@ -32,7 +32,7 @@
 <p id="access" class="access"></p></details>
 </div></section>
 
-<section id="levels" class="screen" aria-label="Levels"><div class="inner wide">
+<section id="levels" class="screen" aria-label="Levels"><div class="inner wide"><h2 class="sr">Levels</h2>
 <div id="cards" class="grid"></div>
 <p class="small keys"><span class="key" style="background:#55555a;margin-left:0"></span>taken<span class="key" style="background:#c4c4c0"></span>maybe taken<span class="key" style="background:#e3f1dc;outline:1px solid #2f8f4e"></span>open<span class="key" style="outline:1px dashed #9a9a96"></span>unknown</p>
 </div></section>
@@ -92,7 +92,8 @@
 <p class="small"><b>What is counted:</b> open <i>regular</i> stalls: the ones not marked for faculty/staff or otherwise reserved, as the signs read on Nov 19. Not counted: faculty/staff, accessible (ADA), visitor, reserved, EV-only, motorcycle, blocked or coned spaces. An empty space is not always one you may use.</p></details>
 <details class="fold"><summary>A real count: Nov 19</summary><div>
 <p class="small">Thursday, Nov 19, 2026. One student counted all 10 student bays twice. This is a record of that morning, not live data.</p>
-<div style="overflow-x:auto"><table class="facts"><tr><th>Pass</th><th>Open regular stalls</th><th>Level 3</th><th>Level 2</th><th>Where the room was</th></tr>
+<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Nov 19 count, two passes">
+<table class="facts"><tr><th>Pass</th><th>Open regular stalls</th><th>Level 3</th><th>Level 2</th><th>Where the room was</th></tr>
 <tr><td>11:16–11:35 AM</td><td>75 of 428 (82% taken)</td><td>47 open</td><td>28 open</td><td>56 of the 75 in three bays</td></tr>
 <tr><td>11:49–11:57 AM</td><td>70 of 428 (84% taken)</td><td>45 open</td><td>25 open</td><td>57 of the 70 in the same three bays</td></tr></table></div>
 <p class="small">The three bays were Level 2 West, Level 3 West and Level 3 Centre. The deck was not full at the hour KSU gives as the start of the peak, but most of the room was in 3 of 10 bays. Between the passes a bay changed by 0.9 stalls on average. One morning and one counter: a first look, not a pattern.</p></div>
@@ -140,7 +141,7 @@
 <div class="row"><button id="reviewSend" class="primary" onclick="sendReview()">Send</button><button class="secondary" onclick="closeReview()">Not now</button></div>
 </div>
 <div id="guide" role="status" aria-live="polite"><span id="guideText"></span><button id="guideBtn" class="hidden" onclick="guideTap()"></button></div>
-<nav id="tabs" aria-label="Screens" role="tablist"><button id="studentTab" role="tab" class="active" aria-selected="true" onclick="setView('student')">Now</button><button id="deckTab" role="tab" aria-selected="false" onclick="setView('deck')">Deck</button><button id="levelsTab" role="tab" aria-selected="false" onclick="setView('levels')">Levels</button><button id="reportTab" role="tab" aria-selected="false" onclick="setView('report')">Report</button><button id="staffTab" role="tab" aria-selected="false" onclick="setView('staff')">Count</button></nav>
+<nav aria-label="Screens"><div id="tabs" role="tablist" aria-label="Screens"><button id="studentTab" role="tab" class="active" aria-selected="true" onclick="setView('student')">Now</button><button id="deckTab" role="tab" aria-selected="false" onclick="setView('deck')">Deck</button><button id="levelsTab" role="tab" aria-selected="false" onclick="setView('levels')">Levels</button><button id="reportTab" role="tab" aria-selected="false" onclick="setView('report')">Report</button><button id="staffTab" role="tab" aria-selected="false" onclick="setView('staff')">Count</button></div></nav>
 <script id="viewer-js">/*VIEWER*/</script>
 <script id="app-js">
 /*DECK*/

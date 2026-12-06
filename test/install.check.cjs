@@ -30,7 +30,8 @@ async function axe(page, label) {
   for (const v of r.violations) console.log(`  axe ${label}: ${v.impact} ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')}`);
   assert.deepEqual(bad.map(v => v.id), [], `${label}: serious accessibility problems`);
 }
-const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+// Against the screen, not innerWidth: with mobile emulation the layout viewport grows to fit wide content.
+const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - screen.width);
 
 (async () => {
   const server = await serve(), site = `http://127.0.0.1:${server.address().port}/park.ai/`;

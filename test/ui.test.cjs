@@ -172,7 +172,7 @@ test('the phone remembers where it parked, so leaving is one tap', () => {
 });
 test('the guide always offers the most useful next step', () => {
   const b = boot();
-  assert.match(b.els.guideText.textContent, /Parked already\? One tap helps the next driver/);  // someone who has not reported is pointed to Report
+  assert.match(b.els.guideText.textContent, /Parked already\? One tap could help the next driver/);  // someone who has not reported is pointed to Report
   assert.equal(b.els.guideBtn.textContent, 'Report');
   b.run("setView('deck')"); assert.match(b.els.guideText.textContent, /Best bet: Level 3 · East bay · 11 open/);   // from the same prediction as the Now screen
   assert.equal(b.els.guideBtn.textContent, 'I parked here');

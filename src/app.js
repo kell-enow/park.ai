@@ -87,7 +87,7 @@ function renderGuide() {
   else if (TRY && !reviewed()) { text = 'Trying the app? Tell us what you think.'; label = 'Rate it'; act = openReview; }
   else {
     const p = parkedHere(), parked = p && !p.left && t - p.t < 16 * 3600e3 && t >= p.t;
-    if (trip && screenNow === 'deck') text = parked && p.zone === trip ? 'Parked. One more tap helps the next driver.' : 'Drive to ' + bayName(trip) + '. Tap the gold button when you have parked.';
+    if (trip && screenNow === 'deck') text = parked && p.zone === trip ? 'Parked. One more tap could help the next driver.' : 'Drive to ' + bayName(trip) + '. Tap the gold button when you have parked.';
     else if (screenNow === 'staff' && !staffOk()) text = 'Staff only. Enter the monitor password above.';
     else if (screenNow === 'staff') {
       const next = ParkingModel.recheckNext(records, ZONE_IDS, t, reports, 1)[0];
@@ -104,7 +104,7 @@ function renderGuide() {
       else if (screenNow === 'about' && pick) { text = 'Best bet: ' + bayName(pick.zone) + ' · ' + range(pick.est) + ' open'; label = 'Show me'; act = () => showBay(pick.zone); }
       else if (!pick && lastTop(t)) { const z = lastTop(t); text = 'Last count ' + since(records[z].start, t) + '. Most room: ' + bayName(z) + ' · ' + records[z].count; label = 'Show me'; act = () => showBay(z); }
       else if (!pick && screenNow !== 'about') { text = 'No known open space. If the deck is full: Shuttle Lot + Big Owl Bus.'; warn = true; label = 'I parked'; act = () => setView('report'); }
-      else { text = 'Parked already? One tap helps the next driver.'; label = 'Report'; act = () => setView('report'); }
+      else { text = 'Parked already? One tap could help the next driver.'; label = 'Report'; act = () => setView('report'); }
     }
   }
   $('guideText').textContent = text; $('guide').classList.toggle('warn', warn);
@@ -219,7 +219,7 @@ const ASK = [
       const a = (DECK.access || []).filter(a => a.kind === 'drive');
       return { text: a.length ? a.map(a => `${a.label}: ${a.where}.`).join(' ') : 'No entrance is recorded yet.', label: 'Show on the deck', go: () => setView('deck') }; } },
   { id: 'parked', q: 'I just parked', words: 'parked report tell help just here', answer() {
-      return { text: 'Thanks. Tap your bay, then how full it is. One tap helps the next driver.', label: 'Report', go: () => setView('report') }; } },
+      return { text: 'Thanks. Tap your bay, then how full it is. One tap could help the next driver.', label: 'Report', go: () => setView('report') }; } },
   { id: 'leaving', q: "I'm leaving", words: 'leaving leave going gone bye pulling', answer() {
       const p = parkedHere();
       return p && !p.left ? { text: `You parked in ${bayName(p.zone)}. Tap to tell the next driver a space is opening.`, label: "I'm leaving", go: () => { leaveParked(); setView('student'); } }
@@ -528,7 +528,7 @@ function renderTrip(t) {
   const walk = (DECK.access || []).find(a => a.kind === 'walk');
   el.innerHTML = parked
     ? `<p class="tstep">Step 3 of 3 · parked</p><h2>You parked in ${bayName(trip)}</h2>` + (walk ? `<p class="twalk">${walk.label}: ${walk.where}.</p>` : '') +
-      `<p class="tq">How full is it? One tap helps the next driver.</p><div class="choices" style="margin:0 0 8px"><button class="choice room" onclick="reportBay('plenty')"><b>Plenty</b>5 or more</button><button class="choice few" onclick="reportBay('few')"><b>A few</b>1 to 4</button><button class="choice full" onclick="reportBay('full')"><b>Full</b>none</button></div><button class="secondary tsmall" onclick="endTrip()">Skip</button>`
+      `<p class="tq">How full is it? One tap could help the next driver.</p><div class="choices" style="margin:0 0 8px"><button class="choice room" onclick="reportBay('plenty')"><b>Plenty</b>5 or more</button><button class="choice few" onclick="reportBay('few')"><b>A few</b>1 to 4</button><button class="choice full" onclick="reportBay('full')"><b>Full</b>none</button></div><button class="secondary tsmall" onclick="endTrip()">Skip</button>`
     : `<p class="tstep">Step 2 of 3 · drive there</p><h2>${bayName(trip)}</h2><p class="topen"><b>${e ? range(e) : r ? r.count : '?'}</b> open${e && e.counted ? '' : e ? ' (estimate)' : r ? ' at the last count' : ''}</p>` +
       `<button class="primary tgo" onclick="parkHere('${trip}')">I parked here</button><button class="secondary tsmall" onclick="endTrip()">Pick another bay</button>`;
 }
