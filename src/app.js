@@ -88,7 +88,7 @@ function renderGuide() {
   else {
     const p = parkedHere(), parked = p && !p.left && t - p.t < 16 * 3600e3 && t >= p.t;
     if (trip && screenNow === 'deck') text = parked && p.zone === trip ? 'Parked. One more tap could help the next driver.' : 'Drive to ' + bayName(trip) + '. Tap the gold button when you have parked.';
-    else if (screenNow === 'staff' && !staffOk()) text = 'Staff only. Enter the monitor password above.';
+    else if (screenNow === 'staff' && !staffOk()) text = 'Counting pilot only. Enter the password above.';
     else if (screenNow === 'staff') {
       const next = ParkingModel.recheckNext(records, ZONE_IDS, t, reports, 1)[0];
       if (survey) text = 'Scan the bay with the camera, or tally by hand. Then Save.';
@@ -100,8 +100,8 @@ function renderGuide() {
       const pick = ParkingModel.recommend(records, ZONE_IDS, t + lead * 60e3, 1, reports)[0];
       // Someone who has not reported yet is nudged, once per screen, to the one place they can help.
       if (screenNow === 'deck' && selectedBay) { text = 'Parked in ' + bayName(selectedBay) + '?'; label = 'I parked here'; act = () => parkHere(selectedBay); }
-      else if (screenNow === 'deck' && pick) { text = 'Best bet: ' + bayName(pick.zone) + ' · ' + range(pick.est) + ' open'; label = 'I parked here'; act = () => parkHere(pick.zone); }
-      else if (screenNow === 'about' && pick) { text = 'Best bet: ' + bayName(pick.zone) + ' · ' + range(pick.est) + ' open'; label = 'Show me'; act = () => showBay(pick.zone); }
+      else if (screenNow === 'deck' && pick) { text = guideBest() + bayName(pick.zone) + ' · ' + range(pick.est) + ' open'; label = 'I parked here'; act = () => parkHere(pick.zone); }
+      else if (screenNow === 'about' && pick) { text = guideBest() + bayName(pick.zone) + ' · ' + range(pick.est) + ' open'; label = 'Show me'; act = () => showBay(pick.zone); }
       else if (!pick && lastTop(t)) { const z = lastTop(t); text = 'Last count ' + since(records[z].start, t) + '. Most room: ' + bayName(z) + ' · ' + records[z].count; label = 'Show me'; act = () => showBay(z); }
       else if (!pick && screenNow !== 'about') { text = 'No known open space. If the deck is full: Shuttle Lot + Big Owl Bus.'; warn = true; label = 'I parked'; act = () => setView('report'); }
       else { text = 'Parked already? One tap could help the next driver.'; label = 'Report'; act = () => setView('report'); }
@@ -199,17 +199,20 @@ function setLead(minutes) { lead = minutes; render(); }
 // Each topic has trigger words, an answer built from the current data, and (usually) a button that goes there.
 // A typed question is matched to the topic whose words it shares most. This is word matching on the phone,
 // not a language model: it can only answer the topics below, and it says so when nothing matches.
+// Answers built from counts say when the demo data is from: a replay must never read as parking now.
+const dataNote = () => Sync.on || demo === 'own' ? '' : demo === 'sample' ? 'Made-up sample data, not live. ' : 'Replay of Thu Nov 19, 2026, 11:58 AM, not live; today could be different. ';
+const guideBest = () => Sync.on || demo === 'own' ? 'Best bet: ' : demo === 'sample' ? 'Sample data, best bet: ' : 'Nov 19 replay, best bet: ';
 const ASK = [
-  { id: 'park', q: 'Where should I park?', words: 'where park best spot space bay try first recommend open', answer(t) {
+  { id: 'park', data: 1, q: 'Where should I park?', words: 'where park best spot space bay try first recommend open', answer(t) {
       const pick = ParkingModel.recommend(records, ZONE_IDS, t, 1, reports)[0], old = lastTop(t);
-      if (pick) return { text: `Try ${bayName(pick.zone)} first: ${range(pick.est)} open${{ counted: ', just counted', estimate: ' (estimate)', students: ' (student report)' }[pick.est.source]}.`, label: 'Take me there', go: () => startTrip(pick.zone) };
+      if (pick) return { text: `Try ${bayName(pick.zone)} first: ${range(pick.est)} open${{ counted: dataNote() ? ', at that count' : ', just counted', estimate: ' (estimate)', students: ' (student report)' }[pick.est.source]}.`, label: 'Take me there', go: () => startTrip(pick.zone) };
       if (old) return { text: `Nothing current. At the last count (${since(records[old].start, t)}) ${bayName(old)} had the most room: ${records[old].count} open. Not live.`, label: 'Show me', go: () => showBay(old) };
       return { text: 'No bay has a known open space. If the deck is full: Shuttle Lot and the Big Owl Bus.', label: 'Open Now', go: () => setView('student') }; } },
-  { id: 'room', q: 'Is there room right now?', words: 'room full busy now crowded many how spaces available status', answer(t) {
+  { id: 'room', data: 1, q: 'Is there room right now?', words: 'room full busy now crowded many how spaces available status', answer(t) {
       const d = ParkingModel.deckSummary(records, ZONE_IDS, t, reports), last = ParkingModel.lastCounts(records, ZONE_IDS, t);
       const text = d.state !== 'unknown' ? `${VERDICT[d.verdict]}: ${summaryText(d).join(' open · ')}.` : last ? `No current count. Last count: ${last.open} open, ${since(last.oldest, t)}. Not live.` : 'No counts yet.';
       return { text: 'West Deck. ' + text, label: 'Open Now', go: () => setView('student') }; } },
-  { id: 'soon', q: 'What about in 10 minutes?', words: 'minutes later soon arrive predict forecast future when', answer(t) {
+  { id: 'soon', data: 1, q: 'What about in 10 minutes?', words: 'minutes later soon arrive predict forecast future when', answer(t) {
       const d = ParkingModel.deckSummary(records, ZONE_IDS, t + 10 * 60e3, reports);
       return { text: d.state === 'unknown' ? 'Not enough recent counts to predict 10 minutes ahead.' : `Predicted for 10 minutes from now: ${VERDICT[d.verdict]}, ${summaryText(d).join(' open · ')}. A prediction from the last counts, not a measurement.`, label: 'See it', go: () => { setLead(10); setView('student'); } }; } },
   { id: 'walk', q: 'How do I walk to campus?', words: 'walk campus exit stairs lift elevator building class foot out', answer() {
@@ -222,7 +225,7 @@ const ASK = [
       return { text: 'Thanks. Tap your bay, then how full it is. One tap could help the next driver.', label: 'Report', go: () => setView('report') }; } },
   { id: 'leaving', q: "I'm leaving", words: 'leaving leave going gone bye pulling', answer() {
       const p = parkedHere();
-      return p && !p.left ? { text: `You parked in ${bayName(p.zone)}. Tap to tell the next driver a space is opening.`, label: "I'm leaving", go: () => { leaveParked(); setView('student'); } }
+      return p && !p.left ? { text: `You parked in ${bayName(p.zone)}. ${Sync.on ? 'Tap to tell the next driver a space is opening.' : 'Tap to mark that you are leaving. In this demo, reports stay on this phone.'}`, label: "I'm leaving", go: () => { leaveParked(); setView('student'); } }
         : { text: 'Tell me where you parked first, then tap "leaving" there.', label: 'Report', go: () => setView('report') }; } },
   { id: 'monitor', q: "I'm a monitor: count a bay", words: 'monitor staff count scan camera tally survey patrol', answer(t) {
       const next = ParkingModel.recheckNext(records, ZONE_IDS, t, reports, 1)[0];
@@ -246,6 +249,7 @@ function askMatch(text) {
 let askGo = [];
 function askSay(question, topic) {
   const a = topic ? topic.answer(now()) : { text: 'I can only answer the questions on the buttons below. Tap one.' };
+  if (topic && topic.data) a.text = dataNote() + a.text;
   askGo.push(a.go || null);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   $('askLog').innerHTML += `<div class="q">${esc(question)}</div><div class="a">${esc(a.text)}${a.go ? `<button onclick="askTake(${askGo.length - 1})">${esc(a.label)}</button>` : ''}</div>`;
@@ -492,7 +496,7 @@ function staffOk() { if (Sync.auth) return Sync.signedIn(); try { return localSt
 function applyLock() {
   const ok = staffOk();
   if ($('staff')) $('staff').classList.toggle('locked', !ok);
-  if ($('staffEmail')) { $('staffEmail').classList.toggle('hidden', !Sync.auth); if (Sync.auth) $('staffLockText').textContent = 'Counts are entered by parking monitors. Sign in with your monitor account.'; }
+  if ($('staffEmail')) { $('staffEmail').classList.toggle('hidden', !Sync.auth); if (Sync.auth) $('staffLockText').textContent = 'In a pilot, a parking monitor or volunteer could count bays here. No KSU staff take part yet. Sign in with a pilot account.'; }
   if (typeof document !== 'undefined' && document.body && document.body.classList) { document.body.classList.toggle('staff-ok', ok); document.body.classList.toggle('owner-ok', ownerOk()); }
 }
 async function signInMonitor() {

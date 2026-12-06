@@ -174,9 +174,9 @@ test('the guide always offers the most useful next step', () => {
   const b = boot();
   assert.match(b.els.guideText.textContent, /Parked already\? One tap could help the next driver/);  // someone who has not reported is pointed to Report
   assert.equal(b.els.guideBtn.textContent, 'Report');
-  b.run("setView('deck')"); assert.match(b.els.guideText.textContent, /Best bet: Level 3 · East bay · 11 open/);   // from the same prediction as the Now screen
+  b.run("setView('deck')"); assert.match(b.els.guideText.textContent, /Sample data, best bet: Level 3 · East bay · 11 open/);  // demo data is named in the guide bar too   // from the same prediction as the Now screen
   assert.equal(b.els.guideBtn.textContent, 'I parked here');
-  b.run("setView('staff')"); assert.match(b.els.guideText.textContent, /Staff only\. Enter the monitor password/);   // locked until the password is entered
+  b.run("setView('staff')"); assert.match(b.els.guideText.textContent, /Counting pilot only\. Enter the password/);   // locked until the password is entered
   b.run("$('staffPass').value = 'wrong'; unlock('staffPass','staffPassMsg')"); assert.match(b.els.staffPassMsg.textContent, /not the password/);
   b.run("$('staffPass').value = 'Monitor '; unlock('staffPass','staffPassMsg')");                         // case and spaces do not matter
   assert.equal(b.storage['park-ai-staff-ok-v1'], '1');
@@ -229,7 +229,7 @@ test('ways in and out are listed as text', () => {
 test('Ask Park.AI answers from the counts and matches typed questions to topics', () => {
   const b = boot();
   b.run("openAsk(); askTopic('park')");
-  assert.match(b.els.askLog.innerHTML, /Try Level 3 · East bay first: 11 open, just counted\./);
+  assert.match(b.els.askLog.innerHTML, /Made-up sample data, not live\. Try Level 3 · East bay first: 11 open, at that count\./);
   b.run("$('askText').value = 'how do i get to class on foot?'; askTyped()");
   assert.match(b.els.askLog.innerHTML, /To campus: Level 3, north-east corner/);
   b.run("$('askText').value = 'where do teachers park'; askTyped()");
@@ -238,6 +238,25 @@ test('Ask Park.AI answers from the counts and matches typed questions to topics'
   assert.match(b.els.askLog.innerHTML, /&lt;b&gt;pizza&lt;\/b&gt;.*I can only answer the questions on the buttons/);   // typed text is escaped; no made-up answer
   b.run('clearDemo(); askTopic("room")');
   assert.match(b.els.askLog.innerHTML, /West Deck\. No counts yet\./);
+});
+test('Ask never presents the Nov 19 replay as parking now (Codex review #2)', () => {
+  const b = boot({}, { replay: true });
+  b.run('openAsk()'); let log = '';
+  for (const id of ['room', 'park', 'soon']) {
+    b.run(`$('askLog').innerHTML = ''; askTopic('${id}')`); log += b.els.askLog.innerHTML;
+    assert.match(b.els.askLog.innerHTML, /<div class="a">Replay of Thu Nov 19, 2026, 11:58 AM, not live; today could be different\./, id);
+  }
+  assert.doesNotMatch(log, /just counted/);
+  b.run("parkHere('L2_West'); askTopic('leaving')");                                  // a report stays on this phone in the demo
+  assert.match(b.els.askLog.innerHTML, /reports stay on this phone/);
+  assert.doesNotMatch(b.els.askLog.innerHTML, /tell the next driver/);
+  b.run("clearDemo(); askTopic('room')");                                              // data typed in on this device: no replay label
+  assert.match(b.els.askLog.innerHTML, /<div class="a">West Deck\. No counts yet\./);
+});
+test('the Count screen describes a pilot that could happen, not monitors who take part (Codex review #3)', () => {
+  assert.doesNotMatch(html, /entered by parking monitors|Are you a monitor/);
+  assert.match(html, /<h2>Counting pilot<\/h2><p id="staffLockText" class="small">In a pilot, a parking monitor or volunteer could count bays here\. No KSU staff take part yet\./);
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../src/app.js'), 'utf8'), /entered by parking monitors/);
 });
 test('one-tap check-in from the deck: I parked here, then how full', () => {
   const b = boot();

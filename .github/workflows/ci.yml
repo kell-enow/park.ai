@@ -20,10 +20,9 @@ jobs:
         with: { path: assets/models, key: "model-${{ hashFiles('scripts/fetch-model.cjs') }}" }
       - run: npm run fetch-model
       - run: npm test
-      # Playwright and axe are dev dependencies now; only the browser itself is installed here.
-      - run: npx playwright install --with-deps chromium
+      # Playwright is not in package.json (some development machines provide their own), so CI installs it here.
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - run: npm run check:browser
-      - run: npm run check:install
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: screenshots/, retention-days: 7, if-no-files-found: ignore }

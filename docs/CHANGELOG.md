@@ -159,4 +159,5 @@ Codex: work on a separate branch and rebase onto `main` before changing `src/`.
 - **Flyer:** `flyer/park-ai-flyer.pdf` (US Letter) and `.png`, QR to https://kell-enow.github.io/park.ai/, checked by decoding.
 - **Wording:** the replay and sample data no longer say "open spaces right now"; "helps the next driver" is now "could help"; header says "Student project, not a KSU app".
 - **Accessibility:** axe (installed in the project) finds no violations on any screen or dialog of the app; contrast, keyboard scrolling and landmarks fixed.
+- **After Codex review (`CODEX-REVIEW.md`):** the service worker deletes only Park.AI's own old caches; Ask and the guide bar label replay and sample answers with their date and "not live"; the Count screen describes a counting pilot that could happen, not monitors who take part; install help drops its "15 seconds"; the flyer PDF itself is decoded; the CI workflow edit was reverted.
 - **Tests:** `npm run check:install` (5 phone sizes under the real /park.ai/ path: manifest, icons, install flows, offline, axe, load time on slow 4G). `npm run serve` now serves at /park.ai/ and can listen on the Wi-Fi network.

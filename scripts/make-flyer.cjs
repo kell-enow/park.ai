@@ -58,14 +58,26 @@ could be out of date or wrong; each one shows its age. Do not use the app while 
   await page.pdf({ path: path.join(dir, 'park-ai-flyer.pdf'), format: 'Letter', printBackground: true, preferCSSPageSize: true });
   const png = await page.screenshot({ path: path.join(dir, 'park-ai-flyer.png'), fullPage: false });
   const qrOnly = await page.locator('.qr').screenshot();
+  // The PDF itself, rasterised by pdf.js in the same browser (served from node_modules through a fake local origin).
+  const pdfjs = path.join(root, 'node_modules/pdfjs-dist/build'), pdfFile = path.join(dir, 'park-ai-flyer.pdf');
+  const raster = await browser.newPage();
+  await raster.route('http://flyer.local/**', r => { const f = new URL(r.request().url()).pathname.slice(1);
+    r.fulfill(f === 'flyer.pdf' ? { body: fs.readFileSync(pdfFile), contentType: 'application/pdf' } : f.endsWith('.mjs') ? { path: path.join(pdfjs, path.basename(f)), contentType: 'text/javascript' } : { body: '<!doctype html><body></body>', contentType: 'text/html' }); });
+  await raster.goto('http://flyer.local/');
+  const pdfPng = Buffer.from(await raster.evaluate(async () => {
+    const lib = await import('http://flyer.local/pdf.min.mjs'); lib.GlobalWorkerOptions.workerSrc = 'http://flyer.local/pdf.worker.min.mjs';
+    const doc = await lib.getDocument('http://flyer.local/flyer.pdf').promise, pg = await doc.getPage(1), vp = pg.getViewport({ scale: 150 / 72 });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    return { pages: doc.numPages, png: c.toDataURL('image/png') };
+  }).then(r => { if (r.pages !== 1) throw Error('flyer PDF has ' + r.pages + ' pages'); return r.png.split(',')[1]; }), 'base64');
   await browser.close();
 
   // Check the flyer as printed: decode the code from the whole flyer image, and from the QR crop.
   const fromFlyer = decode(png), fromCrop = decode(qrOnly);
   assert.equal(fromFlyer, SITE, 'flyer PNG QR decodes to ' + fromFlyer); assert.equal(fromCrop, SITE);
-  const pdfPages = (fs.readFileSync(path.join(dir, 'park-ai-flyer.pdf'), 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-  assert.equal(pdfPages, 1, 'flyer PDF should be one page, has ' + pdfPages);
-  const pngSize = PNG.sync.read(png); log.push(`flyer/park-ai-flyer.png (${pngSize.width}x${pngSize.height}, 8.5x11 in at 150 dpi): ${fromFlyer}`, `flyer/park-ai-flyer.pdf: 1 page, US Letter, same QR`);
+  const fromPdf = decode(pdfPng); assert.equal(fromPdf, SITE, 'flyer PDF QR decodes to ' + fromPdf);
+  const pngSize = PNG.sync.read(png); log.push(`flyer/park-ai-flyer.png (${pngSize.width}x${pngSize.height}, 8.5x11 in at 150 dpi): ${fromFlyer}`, `flyer/park-ai-flyer.pdf (1 page, US Letter, rendered by pdf.js at 150 dpi): ${fromPdf}`);
   fs.writeFileSync(path.join(dir, 'qr-check.txt'), `QR decode check, ${new Date().toISOString()} (jsQR)\n` + log.map(l => '- ' + l).join('\n') + `\nAll match exactly.\n`);
   console.log(log.join('\n'), '\nAll QR codes decode to their exact addresses.');
 })().catch(e => { console.error('FAIL:', e.message); process.exit(1); });

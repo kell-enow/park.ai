@@ -7,7 +7,7 @@ The flyer QR opens https://kell-enow.github.io/park.ai/, which still serves the 
 Following `docs/SHIPPING.md`:
 1. Review: `git log --oneline main..student-release` and `git diff main..student-release -- src public`.
 2. Push the branch and open a pull request into `main`: `git push -u origin student-release`.
-3. Checks run on the pull request (now including `npm run check:install`). When green, merge: *publish demo* runs, publishes and confirms the live site, now against the right address.
+3. Checks run on the pull request (the CI workflow is unchanged; run `npm run check:install` locally first). When green, merge: *publish demo* runs, publishes and confirms the live site, now against the right address.
 4. Do this **before** posting flyers, and leave time for a re-run if a check fails.
 
 ## 2. Before posting the flyer
@@ -21,14 +21,14 @@ Share > Add to Home Screen, open from the icon (standalone, no browser bar), tur
 "Add to home screen" button and the installed icon (maskable "P").
 
 ## 4. Product decisions I did not make
-- **The "Rate Park.AI" review pops up by itself** after about 2 minutes and comes back a minute after "Not now" until it is sent, with 13 questions. For a "simple, quick" first visit, consider showing it once, or only after a report. Not changed.
+- **The "Rate Park.AI" review (13 questions) opens by itself** about 2 minutes into a visit (75 s from the `?try` link), and again on later events: returning to the tab, the pointer leaving the top of a desktop window, or finishing a check-in or report. "Not now" only blocks it for at least a minute; it is not a timer, but it keeps returning on those events until sent. For a "simple, quick" first visit, consider asking once, or only after a report. Not changed.
 - **Reviews are sent** anonymously to the existing Firebase database (`Settings.syncUrl`). A student launch could bring many more writes: check the database rules' limits and the Firebase free-tier quota. No test in this work sent anything.
 - **Black and gold colours** are kept (they are the app's sign style). The owl icon was replaced because it read like a KSU mark. If you want a different look, edit `scripts/make-icons.cjs` and run `npm run make:icons`.
-- **Guide bar on the replay** still reads "Best bet: Level 2 · West bay · 22 open" under the yellow "A replay, not live" notice. Consider adding "(replay)" there too.
 - **Load speed**: the page is one 1.26 MB file (370 KB compressed) because the 3D model and three.js are inlined. About 2.7 s to the verdict on slow 4G in tests. Splitting the 3D viewer into a separate, deferred file would speed the first screen; not done, to keep the change small before launch.
 
 ## 5. Small things to know
 - Git commits on this branch are authored as "Claude (builder for Kell)" (set in this clone only). Change with `git commit --amend --reset-author` per commit if you prefer your name.
 - `submission/Park-AI-pitch.pdf` and the demo videos still show the old `boots59.github.io` address (binary files, not edited). `docs/CHANGELOG.md` keeps its old entries as written.
-- Playwright and axe are now dev dependencies, so CI no longer installs Playwright with `--no-save`.
+- Playwright, axe, qrcode, jsqr, pngjs and pdfjs-dist are dev dependencies. The CI workflow is unchanged: if you want `check:install` in CI, that is your call (it adds CI work).
+- Codex's review is in `CODEX-REVIEW.md`; every blocking, should-fix and nice-to-fix item was addressed (see MORNING.md).
 - No features needing accounts, keys or real sends were added, so there are no new stubs.
